@@ -1,44 +1,48 @@
 $engine: 3
 $onesync: on
 $minFxVersion: 7290
-name: ND_Core Main
-description: The official recipe for ND_Core.
-author: Andyyy
+name: OLFW PvP (ND-Framework)
+description: Alexander's OLFW PvP server – ND_Core fork + 29 public PvP resources.
+author: openlewa
 
 tasks:
-  # Download server.cfg
+
+  # === Config files (served from this fork) ===
+
   - action: download_file
-    url: https://raw.githubusercontent.com/ND-Framework/txadmin-recipe/main/server.cfg
+    url: https://raw.githubusercontent.com/openlewa/txadmin-recipe/main/server.cfg
     path: ./server.cfg
-    
-  # Download ndcore.cfg
+
   - action: download_file
-    url: https://raw.githubusercontent.com/ND-Framework/txadmin-recipe/main/ndcore.cfg
+    url: https://raw.githubusercontent.com/openlewa/txadmin-recipe/main/ndcore.cfg
     path: ./ndcore.cfg
 
-  # Download inventory.cfg
   - action: download_file
-    url: https://raw.githubusercontent.com/ND-Framework/txadmin-recipe/main/inventory.cfg
+    url: https://raw.githubusercontent.com/openlewa/txadmin-recipe/main/inventory.cfg
     path: ./inventory.cfg
-    
-  # Download resources.cfg
+
   - action: download_file
-    url: https://raw.githubusercontent.com/ND-Framework/txadmin-recipe/main/resources.cfg
+    url: https://raw.githubusercontent.com/openlewa/txadmin-recipe/main/resources.cfg
     path: ./resources.cfg
 
-  # Download logo
   - action: download_file
-    url: https://github.com/ND-Framework/txadmin-recipe/blob/main/logo.png
+    url: https://raw.githubusercontent.com/openlewa/txadmin-recipe/main/permissions.cfg
+    path: ./permissions.cfg
+
+  - action: download_file
+    url: https://raw.githubusercontent.com/openlewa/txadmin-recipe/main/logo.png
     path: ./logo.png
 
-  # Download default CFX resources
+  # === Default CFX resources ===
+
   - action: download_github
     src: https://github.com/citizenfx/cfx-server-data
     ref: master
     subpath: resources
     dest: ./resources/[default]
 
-  # Download screenshot-basic
+  # === Dependencies ===
+
   - action: download_file
     url: https://github.com/andyyy7666/screenshot-basic/releases/latest/download/screenshot-basic.zip
     path: ./tmp/screenshot-basic.zip
@@ -46,13 +50,11 @@ tasks:
     src: ./tmp/screenshot-basic.zip
     dest: ./resources/[dependencies]
 
-  # Download pma-voice
   - action: download_github
     src: https://github.com/AvarianKnight/pma-voice
     ref: main
     dest: ./resources/[dependencies]/pma-voice
 
-  # Download ox_lib
   - action: download_file
     url: https://github.com/overextended/ox_lib/releases/latest/download/ox_lib.zip
     path: ./tmp/ox_lib.zip
@@ -60,7 +62,6 @@ tasks:
     src: ./tmp/ox_lib.zip
     dest: ./resources/[dependencies]
 
-  # Download oxmysql
   - action: download_file
     url: https://github.com/overextended/oxmysql/releases/latest/download/oxmysql.zip
     path: ./tmp/oxmysql.zip
@@ -68,15 +69,12 @@ tasks:
     src: ./tmp/oxmysql.zip
     dest: ./resources/[dependencies]
 
-  # Download ND_Core
-  - action: download_file
-    url: https://github.com/ND-Framework/ND_Core/releases/latest/download/ND_Core.zip
-    path: ./tmp/ND_Core.zip
-  - action: unzip
-    src: ./tmp/ND_Core.zip
-    dest: ./resources/[scripts]
+  # ND_Core: using openlewa/ND_Core fork (no releases yet — downloaded from main branch)
+  - action: download_github
+    src: https://github.com/openlewa/ND_Core
+    ref: main
+    dest: ./resources/[scripts]/ND_Core
 
-  # Download fivem-appearance
   - action: download_file
     url: https://github.com/Andyyy7666/fivem-appearance/releases/latest/download/fivem-appearance.zip
     path: ./tmp/fivem-appearance.zip
@@ -84,7 +82,6 @@ tasks:
     src: ./tmp/fivem-appearance.zip
     dest: ./resources/[dependencies]
 
-  # Download ox_target
   - action: download_file
     url: https://github.com/overextended/ox_target/releases/latest/download/ox_target.zip
     path: ./tmp/ox_target.zip
@@ -92,7 +89,6 @@ tasks:
     src: ./tmp/ox_target.zip
     dest: ./resources/[dependencies]
 
-  # Download ox_doorlock
   - action: download_file
     url: https://github.com/overextended/ox_doorlock/releases/latest/download/ox_doorlock.zip
     path: ./tmp/ox_doorlock.zip
@@ -100,7 +96,6 @@ tasks:
     src: ./tmp/ox_doorlock.zip
     dest: ./resources/[dependencies]
 
-  # Download ox_inventory
   - action: download_file
     url: https://github.com/overextended/ox_inventory/releases/latest/download/ox_inventory.zip
     path: ./tmp/ox_inventory.zip
@@ -108,7 +103,6 @@ tasks:
     src: ./tmp/ox_inventory.zip
     dest: ./resources/[scripts]
 
-  # Download npwd
   - action: download_file
     url: https://github.com/project-error/npwd/releases/latest/download/npwd.zip
     path: ./tmp/npwd.zip
@@ -116,11 +110,8 @@ tasks:
     src: ./tmp/npwd.zip
     dest: ./resources/[scripts]
 
+  # === ND Framework scripts ===
 
-  # Other scrits below!
-
-
-  # Download ND_Characters
   - action: download_file
     url: https://github.com/ND-Framework/ND_Characters/releases/latest/download/ND_Characters.zip
     path: ./tmp/ND_Characters.zip
@@ -128,13 +119,11 @@ tasks:
     src: ./tmp/ND_Characters.zip
     dest: ./resources/[scripts]
 
-  # Download ND_AppearanceShops
   - action: download_github
     src: https://github.com/ND-Framework/ND_AppearanceShops
     ref: main
     dest: ./resources/[scripts]/ND_AppearanceShops
 
-  # Download ND_Dealership
   - action: download_file
     url: https://github.com/ND-Framework/ND_Dealership/releases/latest/download/ND_Dealership.zip
     path: ./tmp/ND_Dealership.zip
@@ -142,19 +131,16 @@ tasks:
     src: ./tmp/ND_Dealership.zip
     dest: ./resources/[scripts]
 
-  # Download ND_Casino
   - action: download_github
     src: https://github.com/ND-Framework/ND_Casino
     ref: main
     dest: ./resources/[scripts]/ND_Casino
 
-  # Download ND_Blackjack
   - action: download_github
     src: https://github.com/ND-Framework/ND_Blackjack
     ref: master
     dest: ./resources/[scripts]/ND_Blackjack
 
-  # Download ND_Nitro
   - action: download_file
     url: https://github.com/ND-Framework/ND_Nitro/releases/latest/download/ND_Nitro.zip
     path: ./tmp/ND_Nitro.zip
@@ -162,7 +148,6 @@ tasks:
     src: ./tmp/ND_Nitro.zip
     dest: ./resources/[scripts]
 
-  # Download ND_Status
   - action: download_file
     url: https://github.com/ND-Framework/ND_Status/releases/latest/download/ND_Status.zip
     path: ./tmp/ND_Status.zip
@@ -170,7 +155,6 @@ tasks:
     src: ./tmp/ND_Status.zip
     dest: ./resources/[scripts]
 
-  # Download ND_Banking
   - action: download_file
     url: https://github.com/ND-Framework/ND_Banking/releases/latest/download/ND_Banking.zip
     path: ./tmp/ND_Banking.zip
@@ -178,7 +162,6 @@ tasks:
     src: ./tmp/ND_Banking.zip
     dest: ./resources/[scripts]
 
-  # Download ND_MDT
   - action: download_file
     url: https://github.com/ND-Framework/ND_MDT/releases/latest/download/ND_MDT.zip
     path: ./tmp/ND_MDT.zip
@@ -186,7 +169,6 @@ tasks:
     src: ./tmp/ND_MDT.zip
     dest: ./resources/[scripts]
 
-  # Download ND_Police
   - action: download_file
     url: https://github.com/ND-Framework/ND_Police/releases/latest/download/ND_Police.zip
     path: ./tmp/ND_Police.zip
@@ -194,7 +176,6 @@ tasks:
     src: ./tmp/ND_Police.zip
     dest: ./resources/[scripts]
 
-  # Download ND_Ambulance
   - action: download_file
     url: https://github.com/ND-Framework/ND_Ambulance/releases/latest/download/ND_Ambulance.zip
     path: ./tmp/ND_Ambulance.zip
@@ -202,10 +183,648 @@ tasks:
     src: ./tmp/ND_Ambulance.zip
     dest: ./resources/[scripts]
 
-  # Prepare Database
+  # === PvP standalone resources ===
+
+  - action: download_github
+    src: https://github.com/OmesDev/vi-hud
+    ref: main
+    dest: ./resources/[standalone]/vi-hud
+
+  - action: download_file
+    url: https://github.com/JemmaSinclair/DriveV_Fivem_port/releases/download/7.4/DriveV.zip
+    path: ./tmp/DriveV.zip
+  - action: unzip
+    src: ./tmp/DriveV.zip
+    dest: ./tmp/DriveV-unpack
+  - action: move_path
+    src: ./tmp/DriveV-unpack/DriveV
+    dest: ./resources/[standalone]/DriveV
+
+  - action: download_github
+    src: https://github.com/Weilher420/InversePower_FiveM_Port
+    ref: main
+    subpath: InversePower
+    dest: ./resources/[standalone]/InversePower
+
+  - action: download_file
+    url: https://github.com/TomGrobbe/vMenu/releases/download/enhanced-v1.0.23/vMenu-Enhanced-Legacy-v1.0.23.zip
+    path: ./tmp/vMenu.zip
+  - action: unzip
+    src: ./tmp/vMenu.zip
+    dest: ./resources/vMenu.Enhanced
+
+  - action: download_file
+    url: https://github.com/TomGrobbe/vMenu/releases/download/enhanced-v1.0.23/txadmin-files.zip
+    path: ./tmp/vmenu-txadmin-files.zip
+  - action: unzip
+    src: ./tmp/vmenu-txadmin-files.zip
+    dest: ./tmp/vmenu-txadmin-files
+  - action: move_path
+    src: ./tmp/vmenu-txadmin-files/txadmin-vmenu-enhanced-permissions.cfg
+    dest: ./resources/vMenu.Enhanced/config/permissions.cfg
+    overwrite: true
+  - action: move_path
+    src: ./tmp/vmenu-txadmin-files/txadmin-vmenu-enhanced-configuration.cfg
+    dest: ./resources/vMenu.Enhanced/config/configuration.cfg
+    overwrite: true
+
+  # === OLFW PvP resources ===
+  # Repo names have the OLFW_ prefix; folder/resource names keep the original name.
+
+  - action: ensure_dir
+    path: ./resources/[nd-pvp]
+
+  # NOTE — private monorepo resources (openlewa/Qbox-Fast-Paced-PvP-Gameplay):
+  # The four resources below exist only in the private monorepo (nd-pvp/ folder)
+  # and have no public GitHub repos. This recipe CANNOT download them.
+  # After the recipe finishes, manually copy them into ./resources/[nd-pvp]/:
+  #   nd-pvp-bridge       – ND Core ↔ PvP event bridge
+  #   nd-pvp-consumables  – food/drink consumables loop
+  #   nd-pvp-revive       – player revive / R-key respawn (owns R and E keybinds)
+  #   nd-pvp-vihud        – vi-hud ↔ ND Core money/needs data push
+  # The `ensure [nd-pvp]` line in resources.cfg will start them once present.
+
+  - action: download_github
+    src: https://github.com/openlewa/OLFW_pvp-atv-dismount
+    ref: main
+    dest: ./resources/[nd-pvp]/pvp-atv-dismount
+
+  - action: download_github
+    src: https://github.com/openlewa/OLFW_pvp-combat-hotzones-Enemies
+    ref: main
+    dest: ./resources/[nd-pvp]/pvp-combat-hotzones-Enemies
+
+  - action: download_github
+    src: https://github.com/openlewa/OLFW_pvp-combat-hotzones-loot
+    ref: main
+    dest: ./resources/[nd-pvp]/pvp-combat-hotzones-loot
+
+  - action: download_github
+    src: https://github.com/openlewa/OLFW_pvp-combat-hotzones
+    ref: main
+    dest: ./resources/[nd-pvp]/pvp-combat-hotzones
+
+  - action: download_github
+    src: https://github.com/openlewa/OLFW_pvp-deathdrop
+    ref: main
+    dest: ./resources/[nd-pvp]/pvp-deathdrop
+
+  - action: download_github
+    src: https://github.com/openlewa/OLFW_pvp-fitness
+    ref: main
+    dest: ./resources/[nd-pvp]/pvp-fitness
+
+  - action: download_github
+    src: https://github.com/openlewa/OLFW_pvp-freedomstrike-crypto
+    ref: main
+    dest: ./resources/[nd-pvp]/pvp-freedomstrike-crypto
+
+  - action: download_github
+    src: https://github.com/openlewa/OLFW_pvp-gasmask-smoke
+    ref: main
+    dest: ./resources/[nd-pvp]/pvp-gasmask-smoke
+
+  - action: download_github
+    src: https://github.com/openlewa/OLFW_pvp-killfeed-stats
+    ref: main
+    dest: ./resources/[nd-pvp]/pvp-killfeed-stats
+
+  - action: download_github
+    src: https://github.com/openlewa/OLFW_pvp-lung-capacity
+    ref: main
+    dest: ./resources/[nd-pvp]/pvp-lung-capacity
+
+  - action: download_github
+    src: https://github.com/openlewa/OLFW_pvp-npc-retaliation
+    ref: main
+    dest: ./resources/[nd-pvp]/pvp-npc-retaliation
+
+  - action: download_github
+    src: https://github.com/openlewa/OLFW_pvp-police-taser
+    ref: main
+    dest: ./resources/[nd-pvp]/pvp-police-taser
+
+  - action: download_github
+    src: https://github.com/openlewa/OLFW_pvp-police-vehicle-theft
+    ref: main
+    dest: ./resources/[nd-pvp]/pvp-police-vehicle-theft
+
+  - action: download_github
+    src: https://github.com/openlewa/OLFW_pvp-risk-reward
+    ref: main
+    dest: ./resources/[nd-pvp]/pvp-risk-reward
+
+  - action: download_github
+    src: https://github.com/openlewa/OLFW_pvp-roadblocks
+    ref: main
+    dest: ./resources/[nd-pvp]/pvp-roadblocks
+
+  - action: download_github
+    src: https://github.com/openlewa/OLFW_pvp-shop-staff
+    ref: main
+    dest: ./resources/[nd-pvp]/pvp-shop-staff
+
+  - action: download_github
+    src: https://github.com/openlewa/OLFW_pvp-smokegrenades
+    ref: main
+    dest: ./resources/[nd-pvp]/pvp-smokegrenades
+
+  - action: download_github
+    src: https://github.com/openlewa/OLFW_pvp-spawn-protection
+    ref: main
+    dest: ./resources/[nd-pvp]/pvp-spawn-protection
+
+  - action: download_github
+    src: https://github.com/openlewa/OLFW_pvp-store-robbery
+    ref: main
+    dest: ./resources/[nd-pvp]/pvp-store-robbery
+
+  - action: download_github
+    src: https://github.com/openlewa/OLFW_pvp-swat-response
+    ref: main
+    dest: ./resources/[nd-pvp]/pvp-swat-response
+
+  - action: download_github
+    src: https://github.com/openlewa/OLFW_pvp-vehicle-inventory
+    ref: main
+    dest: ./resources/[nd-pvp]/pvp-vehicle-inventory
+
+  - action: download_github
+    src: https://github.com/openlewa/OLFW_pvp-wanted-plus
+    ref: main
+    dest: ./resources/[nd-pvp]/pvp-wanted-plus
+
+  - action: download_github
+    src: https://github.com/openlewa/OLFW_pvp-wanted-search
+    ref: main
+    dest: ./resources/[nd-pvp]/pvp-wanted-search
+
+  - action: download_github
+    src: https://github.com/openlewa/OLFW_pvp-weapon-balance
+    ref: main
+    dest: ./resources/[nd-pvp]/pvp-weapon-balance
+
+  - action: download_github
+    src: https://github.com/openlewa/OLFW_pvp-zones
+    ref: main
+    dest: ./resources/[nd-pvp]/pvp-zones
+
+  - action: download_github
+    src: https://github.com/openlewa/OLFW_vehicle_limit
+    ref: main
+    dest: ./resources/[nd-pvp]/vehicle_limit
+
+  - action: download_github
+    src: https://github.com/openlewa/OLFW_npwd_lostube
+    ref: main
+    dest: ./resources/[nd-pvp]/npwd_lostube
+
+  - action: download_github
+    src: https://github.com/openlewa/OLFW_player_detection
+    ref: main
+    dest: ./resources/[nd-pvp]/player_detection
+
+  - action: download_github
+    src: https://github.com/openlewa/OLFW_npwd_stats
+    ref: main
+    dest: ./resources/[nd-pvp]/npwd_stats
+
+  # === Patches ===
+
+  # vi-hud ships an ox_inventory subfolder that conflicts with the top-level ox_inventory.
+  - action: remove_path
+    path: ./resources/[standalone]/vi-hud/ox_inventory
+
+  # Patch ND_Status config: disable hunger/thirst UI (vi-hud draws it; nd-pvp-consumables owns values).
+  - action: write_file
+    file: ./resources/[scripts]/ND_Status/config.lua
+    data: |
+      -- Hunger/thirst disabled; food/drink handled by nd-pvp-consumables.
+      -- UI disabled because vi-hud draws the status bar.
+      enableUI = false
+      config = {
+          {
+              type = "hunger",
+              enabled = false,
+              max = 100.0,
+              decreaseRate = 0.0,
+              action = "starve",
+              style = { circleColor = "#ff8a14", iconColor = "#ffffff", icon = "fa-solid fa-burger" },
+          },
+          {
+              type = "thirst",
+              enabled = false,
+              max = 100.0,
+              decreaseRate = 0.0,
+              action = "starve",
+              style = { circleColor = "#428af5", iconColor = "#ffffff", icon = "fa-solid fa-glass-water" },
+          },
+          {
+              type = "alcohol",
+              enabled = true,
+              max = 100.0,
+              decreaseRate = 1.0,
+              reversed = true,
+              default = 0,
+              action = "alcohol",
+              style = { circleColor = "#a032a8", iconColor = "#ffffff", icon = "fa-solid fa-wine-glass" },
+          },
+          {
+              type = "stamina",
+              enabled = true,
+              max = 100.0,
+              increaseRate = 1.0,
+              onRun = 0.5,
+              onSprint = 2.0,
+              onJump = 3.0,
+              action = "stamina",
+              style = { circleColor = "#2eb03b", iconColor = "#ffffff", icon = "fa-solid fa-person-running" },
+          },
+          {
+              type = "health",
+              enabled = true,
+              max = 100.0,
+              action = "health",
+              style = { circleColor = "#e44949", iconColor = "#ffffff", icon = "fa-solid fa-heart" },
+          },
+          {
+              type = "armor",
+              enabled = true,
+              max = 100.0,
+              reversed = true,
+              default = 0,
+              action = "armor",
+              style = { circleColor = "#1ab2ff", iconColor = "#ffffff", icon = "fa-solid fa-shield-halved" },
+          },
+      }
+
+  # Patch ND_Ambulance death config (nd-pvp-revive owns R/E keybinds; dropInventory off).
+  - action: write_file
+    file: ./resources/[scripts]/ND_Ambulance/data/death.lua
+    data: |
+      return {
+          timer = 5,
+          keybind = "F24",
+          dropInventory = false,
+          damage = 2,
+          damageInterval = 4,
+          prices = {
+              selfHeal = 200,
+              otherHeal = 300,
+          },
+          mourgeRespawn = {
+              vec4(355.09, -565.22, 28.79, 108.68),
+              vec4(1825.46, 3669.99, 34.27, 21.85),
+              vec4(-250.71, 6314.48, 32.43, 350.09),
+          },
+          hospitalPeds = {
+              vec4(1826.55, 3686.09, 34.27, 243.54),
+              vec4(-255.46, 6330.33, 32.43, 281.19),
+              vec4(338.72, -585.92, 28.79, 247.69),
+          },
+          hospitalRespawns = {
+              vec4(355.09, -565.22, 28.79, 108.68),
+              vec4(1825.46, 3669.99, 34.27, 21.85),
+              vec4(-250.71, 6314.48, 32.43, 350.09),
+          },
+      }
+
+  # Patch ND_Characters configuration.
+  - action: write_file
+    file: ./resources/[scripts]/ND_Characters/data/configuration.lua
+    data: |
+      return {
+          changeCharacterCommand = "changecharacter",
+          characterLimit = 5,
+          logo = "logo.png",
+          backgrounds = {
+              "background1.png",
+              "background2.png",
+              "background3.png",
+          },
+          startingMoney = {
+              cash = 1500,
+              bank = 0,
+          },
+      }
+
+  # Patch vi-hud config (Framework = standalone; ND money/needs pushed by nd-pvp-vihud).
+  - action: write_file
+    file: ./resources/[standalone]/vi-hud/config.lua
+    data: |
+      Config = {}
+
+      Config.Framework = 'standalone'
+      Config.SettingsCommand = 'hud'
+      Config.Units = 'km'
+      Config.Shape = 'fit'
+      Config.WideAspect = 1.8
+      Config.StretchRadar = true
+      Config.MinimapScale = 1.0
+      Config.OnlyInVehicle = true
+      Config.CustomPlayerArrow = true
+      Config.HideHealthArmour = true
+      Config.HideSatnavDistance = true
+      Config.RadarTilt = 0.66
+      Config.StreetBar = 'street'
+      Config.Directions = true
+      Config.NavScale = 0.85
+      Config.WaypointBlip = { sprite = 1, scale = 0.85, ring = false }
+      Config.RouteColour = { r = 240, g = 98, b = 150, a = 255 }
+      Config.Tint = { day = 'rgba(230, 228, 236, 0.30)', night = 'rgba(28, 30, 70, 0.38)' }
+      Config.Layout = nil
+
+      Config.Radio = {
+          Enabled = true,
+          ShowOnEnter = false,
+          ShowOnChange = false,
+          ShowTime = 2500,
+          MouseStep = 0.35,
+          Sounds = true,
+          Hidden = {},
+          WeaponWheelOffset = 0.08,
+      }
+
+      Config.WeaponWheel = {
+          Enabled = true,
+          InVehicle = false,
+          MouseSensitivity = 1.2,
+          Blur = true,
+          BlurTime = 150,
+          SlowMotion = 1.0,
+          InstantEquip = false,
+          LastWeaponGlow = true,
+          Sounds = true,
+          ShowTabs = true,
+          Items = true,
+          SwitchControl = 206,
+          InventoryKey = 'F2',
+          IconUrl = nil,
+          Extra = {},
+      }
+
+      Config.WeaponHud = {
+          Enabled = true,
+          AmmoScale = 0.4,
+          IconSize = 1.0,
+      }
+
+      Config.Speedometer = {
+          Enabled = true,
+          Style = 'minimal',
+          Units = nil,
+          Passengers = false,
+          Gear = true,
+          Fuel = true,
+          Engine = true,
+          Seatbelt = true,
+          SeatbeltResource = nil,
+          SeatbeltExport = 'isSeatbeltOn',
+          Redline = 0.85,
+          UpdateRate = 50,
+      }
+
+      Config.Status = {
+          Enabled = true,
+          Size = 1.0,
+          AlwaysShow = false,
+          ShowNeedsBelow = 50,
+          Linger = 2000,
+          NoMapDrop = 0.55,
+          UpdateRate = 200,
+      }
+
+      Config.Compass = {
+          Enabled = true,
+          OnlyInVehicle = true,
+          FollowCamera = true,
+          Waypoint = true,
+          Degrees = true,
+          Span = 150,
+          Scale = 1.0,
+          UpdateRate = 33,
+      }
+
+      Config.Voice = {
+          Enabled = true,
+          AlwaysShow = true,
+          Linger = 1500,
+          ShowRange = true,
+          UpdateRate = 100,
+      }
+
+      Config.Money = {
+          Enabled = true,
+          Command = 'money',
+          Key = nil,
+          ShowTime = 10000,
+          ShowOnChange = true,
+          CountUp = true,
+          Bank = true,
+          Cash = true,
+          Scale = 1.0,
+          TextNudge = 0.0,
+      }
+
+      Config.Notify = {
+          Enabled = true,
+          Position = 'top-right',
+          ScriptPositions = false,
+          Duration = 5000,
+          Max = 5,
+          Scale = 1.0,
+          Sound = true,
+          Volume = 0.6,
+          TestCommand = 'notifytest',
+          Replace = {
+              ox_lib = true,
+              esx_notify = true,
+              okokNotify = true,
+              mythic_notify = true,
+              pNotify = true,
+          },
+      }
+
+      Config.PauseMenu = {
+          Enabled = true,
+          Heading = 'Pause Menu',
+          Title = 'Los Santos',
+          Blur = true,
+          Sounds = true,
+          Headshot = true,
+          MapKey = true,
+          LeaveButton = true,
+          LeaveMessage = 'Left via the pause menu',
+          Buttons = {},
+      }
+
+  # Patch InversePower config.
+  - action: write_file
+    file: ./resources/[standalone]/InversePower/config.lua
+    data: |
+      config = {
+          SpeedStart = 0,
+          SpeedEnd = 36,
+          SpeedStartTorqueMod = 2.0,
+          AngleStart = 0,
+          AngleEnd = 15,
+          AngleStartTorqueMod = 1.0,
+          AngleEndTorqueMod = 2.5,
+          Debug = false,
+          EnableForNPCs = false,
+      }
+
+  # Patch npwd config.json (ND character table / identifier column).
+  - action: write_file
+    file: ./resources/[scripts]/npwd/config.json
+    data: |
+      {
+        "PhoneAsItem": {
+          "enabled": false,
+          "exportResource": "npwd",
+          "exportFunction": "HasPhone"
+        },
+        "customPhoneNumber": {
+          "enabled": false,
+          "exportResource": "number-generator-resource",
+          "exportFunction": "generateNumber"
+        },
+        "general": {
+          "useResourceIntegration": true,
+          "toggleKey": "m",
+          "toggleCommand": "phone",
+          "defaultLanguage": "en",
+          "showId": false,
+          "phoneNumberFormat": "/(\\d{3})(\\d{3})(\\d{4})/"
+        },
+        "contacts": {
+          "frameworkPay": false,
+          "payResource": "my-core-resource",
+          "payFunction": "myCheckerFunction"
+        },
+        "database": {
+          "useIdentifierPrefix": true,
+          "playerTable": "nd_characters",
+          "identifierColumn": "charid",
+          "identifierType": "license",
+          "profileQueries": true,
+          "phoneNumberColumn": "phonenumber"
+        },
+        "images": {
+          "url": "https://api.fivemanage.com/api/image",
+          "type": "image",
+          "imageEncoding": "webp",
+          "contentType": "multipart/form-data",
+          "useContentType": false,
+          "useWebhook": false,
+          "authorizationHeader": "Authorization",
+          "authorizationPrefix": "",
+          "useAuthorization": true,
+          "returnedDataIndexes": ["url"]
+        },
+        "debug": {
+          "level": "error",
+          "enabled": false,
+          "sentryEnabled": false
+        },
+        "defaultContacts": [],
+        "disabledApps": ["BROWSER"],
+        "apps": ["npwd_lostube", "npwd_stats"]
+      }
+
+  # Patch ox_inventory items.lua: add drink items used by nd-pvp-consumables.
+  - action: replace_string
+    file: ./resources/[scripts]/ox_inventory/data/items.lua
+    mode: literal
+    search: |
+      	['scrapmetal'] = {
+      		label = 'Scrap Metal',
+      		weight = 80,
+      	},
+      }
+    replace: |
+      	['scrapmetal'] = {
+      		label = 'Scrap Metal',
+      		weight = 80,
+      	},
+
+      	['coffee'] = {
+      		label = 'Coffee',
+      		weight = 200,
+      		client = {
+      			anim = { dict = 'mp_player_intdrink', clip = 'loop_bottle' },
+      			prop = { model = `prop_fib_coffee`, pos = vec3(0.01, 0.01, 0.06), rot = vec3(5.0, 5.0, -180.5) },
+      			usetime = 2500,
+      			notification = 'You drank a coffee'
+      		}
+      	},
+
+      	['grapejuice'] = {
+      		label = 'Grape Juice',
+      		weight = 200,
+      		client = {
+      			anim = { dict = 'mp_player_intdrink', clip = 'loop_bottle' },
+      			prop = { model = `prop_ld_flow_bottle`, pos = vec3(0.03, 0.03, 0.02), rot = vec3(0.0, 0.0, -1.5) },
+      			usetime = 2500,
+      			notification = 'You drank grape juice'
+      		}
+      	},
+
+      	['beer'] = {
+      		label = 'Beer',
+      		weight = 200,
+      		client = {
+      			anim = { dict = 'mp_player_intdrink', clip = 'loop_bottle' },
+      			prop = { model = `prop_amb_beer_bottle`, pos = vec3(0.01, 0.01, 0.06), rot = vec3(5.0, 5.0, -180.5) },
+      			usetime = 2500,
+      			notification = 'You drank a beer'
+      		}
+      	},
+
+      	['wine'] = {
+      		label = 'Wine',
+      		weight = 500,
+      		client = {
+      			anim = { dict = 'mp_player_intdrink', clip = 'loop_bottle' },
+      			prop = { model = `prop_drink_redwine`, pos = vec3(0.01, 0.01, -0.08), rot = vec3(5.0, 5.0, -180.5) },
+      			usetime = 2500,
+      			notification = 'You drank wine'
+      		}
+      	},
+
+      	['whiskey'] = {
+      		label = 'Whiskey',
+      		weight = 200,
+      		client = {
+      			anim = { dict = 'mp_player_intdrink', clip = 'loop_bottle' },
+      			prop = { model = `prop_drink_whisky`, pos = vec3(0.01, 0.01, -0.08), rot = vec3(5.0, 5.0, -180.5) },
+      			usetime = 2500,
+      			notification = 'You drank whiskey'
+      		}
+      	},
+
+      	['vodka'] = {
+      		label = 'Vodka',
+      		weight = 500,
+      		client = {
+      			anim = { dict = 'mp_player_intdrink', clip = 'loop_bottle' },
+      			prop = { model = `prop_vodka_bottle`, pos = vec3(0.01, 0.01, -0.12), rot = vec3(5.0, 5.0, -180.5) },
+      			usetime = 2500,
+      			notification = 'You drank vodka'
+      		}
+      	},
+      }
+
+  # Patch ox_lib notify: route through vi-hud when it is running.
+  - action: replace_string
+    file: ./resources/[dependencies]/ox_lib/resource/interface/client/notify.lua
+    mode: literal
+    search: "function lib.notify(data)"
+    replace: "function lib.notify(data) if GetResourceState('vi-hud') == 'started' and pcall(function() exports['vi-hud']:Notify(data) end) then return end"
+
+  # === Database & cleanup ===
+
   - action: connect_database
 
-  # Clean up
   - action: remove_path
     path: ./tmp
-    
