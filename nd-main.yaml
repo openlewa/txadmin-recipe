@@ -234,15 +234,25 @@ tasks:
   - action: ensure_dir
     path: ./resources/[nd-pvp]
 
-  # NOTE — private monorepo resources (openlewa/Qbox-Fast-Paced-PvP-Gameplay):
-  # The four resources below exist only in the private monorepo (nd-pvp/ folder)
-  # and have no public GitHub repos. This recipe CANNOT download them.
-  # After the recipe finishes, manually copy them into ./resources/[nd-pvp]/:
-  #   nd-pvp-bridge       – ND Core ↔ PvP event bridge
-  #   nd-pvp-consumables  – food/drink consumables loop
-  #   nd-pvp-revive       – player revive / R-key respawn (owns R and E keybinds)
-  #   nd-pvp-vihud        – vi-hud ↔ ND Core money/needs data push
-  # The `ensure [nd-pvp]` line in resources.cfg will start them once present.
+  - action: download_github
+    src: https://github.com/openlewa/OLFW_nd-pvp-bridge
+    ref: main
+    dest: ./resources/[nd-pvp]/nd-pvp-bridge
+
+  - action: download_github
+    src: https://github.com/openlewa/OLFW_nd-pvp-consumables
+    ref: main
+    dest: ./resources/[nd-pvp]/nd-pvp-consumables
+
+  - action: download_github
+    src: https://github.com/openlewa/OLFW_nd-pvp-revive
+    ref: main
+    dest: ./resources/[nd-pvp]/nd-pvp-revive
+
+  - action: download_github
+    src: https://github.com/openlewa/OLFW_nd-pvp-vihud
+    ref: main
+    dest: ./resources/[nd-pvp]/nd-pvp-vihud
 
   - action: download_github
     src: https://github.com/openlewa/OLFW_pvp-atv-dismount
